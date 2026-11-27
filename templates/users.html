@@ -1,0 +1,258 @@
+{% extends "base.html" %}
+{% block title %}المستخدمون{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4><i class="bi bi-shield-lock"></i> المستخدمون والصلاحيات</h4>
+    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addUserModal">
+        <i class="bi bi-plus-lg"></i> إضافة مستخدم
+    </button>
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0 align-middle">
+            <thead>
+                <tr>
+                    <th>الاسم</th>
+                    <th>اسم المستخدم</th>
+                    <th>الدور</th>
+                    <th>الحالة</th>
+                    <th>الصلاحيات</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for u in users %}
+                <tr>
+                    <td>{{ u.full_name }}</td>
+                    <td><code>{{ u.username }}</code></td>
+                    <td>
+                        <span class="badge {{ 'bg-danger' if u.role=='admin' else ('bg-warning text-dark' if u.role=='manager' else 'bg-secondary') }}">
+                            {{ {'admin': 'مدير النظام', 'manager': 'مدير', 'cashier': 'كاشير'}.get(u.role, u.role) }}
+                        </span>
+                    </td>
+                    <td>
+                        <span class="badge {{ 'bg-success' if u.active else 'bg-secondary' }}">
+                            {{ 'نشط' if u.active else 'موقوف' }}
+                        </span>
+                    </td>
+                    <td>
+                        {% if u.role in ('admin', 'manager') %}
+                            <span class="text-muted small">كل الصلاحيات</span>
+                        {% else %}
+                            <div class="d-flex flex-wrap gap-1">
+                            {% for key, label in permissions.items() %}
+                                {% if u.has_permission(key) %}
+                                <span class="badge bg-info text-dark" style="font-size:0.7rem">{{ label }}</span>
+                                {% endif %}
+                            {% endfor %}
+                            </div>
+                        {% endif %}
+                    </td>
+                    <td class="text-nowrap">
+                        <button class="btn btn-sm btn-outline-secondary js-edit-user"
+                            data-id="{{ u.id }}"
+                            data-fullname="{{ u.full_name }}"
+                            data-username="{{ u.username }}"
+                            data-role="{{ u.role }}"
+                            data-active="{{ '1' if u.active else '0' }}"
+                            data-permissions="{{ u.get_permissions()|join(',') }}">
+                            <i class="bi bi-pencil"></i> تعديل
+                        </button>
+                        <form method="POST" action="{{ url_for('toggle_user', uid=u.id) }}" class="d-inline">
+                            <button class="btn btn-sm {{ 'btn-outline-warning' if u.active else 'btn-outline-success' }}">
+                                {{ 'تعطيل' if u.active else 'تفعيل' }}
+                            </button>
+                        </form>
+                        {% if u.id != current_user.id %}
+                        <form method="POST" action="{{ url_for('delete_user', uid=u.id) }}" class="d-inline"
+                              onsubmit="return confirm('حذف هذا المستخدم نهائيًا؟')">
+                            <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                        </form>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% else %}
+                <tr><td colspan="6" class="text-center text-muted py-3">لا يوجد مستخدمون</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Add User Modal -->
+<div class="modal fade" id="addUserModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <form method="POST" action="{{ url_for('users') }}">
+                <div class="modal-header">
+                    <h6 class="modal-title">إضافة مستخدم جديد</h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">الاسم الكامل</label>
+                            <input type="text" name="full_name" class="form-control">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">اسم المستخدم <span class="text-danger">*</span></label>
+                            <input type="text" name="username" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">كلمة المرور <span class="text-danger">*</span></label>
+                            <input type="password" name="password" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">الدور <span class="text-danger">*</span></label>
+                            <select name="role" class="form-select" id="addRole" required onchange="togglePermissions('add')">
+                                <option value="cashier">كاشير</option>
+                                <option value="manager">مدير</option>
+                                <option value="admin">مدير النظام</option>
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="can_override_price" id="addOverride">
+                                <label class="form-check-label" for="addOverride">صلاحية تغيير سعر البيع يدويًا</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="addPermissions" class="mt-3 border rounded p-3">
+                        <label class="form-label fw-bold">الصلاحيات</label>
+                        <div class="row g-2">
+                        {% for key, label in permissions.items() %}
+                            <div class="col-md-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="permissions" value="{{ key }}" id="add_perm_{{ key }}">
+                                    <label class="form-check-label small" for="add_perm_{{ key }}">{{ label }}</label>
+                                </div>
+                            </div>
+                        {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="submit" class="btn btn-primary">إضافة</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Edit User Modal -->
+<div class="modal fade" id="editUserModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <form method="POST" id="editUserForm">
+                <div class="modal-header">
+                    <h6 class="modal-title">تعديل المستخدم: <span id="editUserTitle"></span></h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">الاسم الكامل</label>
+                            <input type="text" name="full_name" id="editFullName" class="form-control">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">الدور <span class="text-danger">*</span></label>
+                            <select name="role" class="form-select" id="editRole" required onchange="togglePermissions('edit')">
+                                <option value="cashier">كاشير</option>
+                                <option value="manager">مدير</option>
+                                <option value="admin">مدير النظام</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">كلمة المرور الجديدة <small class="text-muted">(اتركها فارغة للإبقاء)</small></label>
+                            <input type="password" id="editPasswordField" class="form-control">
+                            <div class="form-text">لتغيير كلمة المرور استخدم زر "إعادة تعيين" المستقل</div>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="can_override_price" id="editOverride">
+                                <label class="form-check-label" for="editOverride">صلاحية تغيير سعر البيع يدويًا</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="editPermissions" class="mt-3 border rounded p-3">
+                        <label class="form-label fw-bold">الصلاحيات</label>
+                        <div class="row g-2">
+                        {% for key, label in permissions.items() %}
+                            <div class="col-md-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="permissions" value="{{ key }}" id="edit_perm_{{ key }}">
+                                    <label class="form-check-label small" for="edit_perm_{{ key }}">{{ label }}</label>
+                                </div>
+                            </div>
+                        {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="submit" class="btn btn-primary">حفظ التعديلات</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Reset Password Modal -->
+<div class="modal fade" id="resetPwModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form method="POST" id="resetPwForm">
+                <div class="modal-header">
+                    <h6 class="modal-title">إعادة تعيين كلمة مرور: <span id="resetPwName"></span></h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <label class="form-label">كلمة المرور الجديدة <span class="text-danger">*</span></label>
+                    <input type="password" name="new_password" class="form-control" required>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="submit" class="btn btn-warning">تعيين</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+function togglePermissions(prefix) {
+    var role = document.getElementById(prefix + 'Role').value;
+    var el = document.getElementById(prefix + 'Permissions');
+    el.style.display = (role === 'cashier') ? 'block' : 'none';
+}
+togglePermissions('add');
+
+document.querySelectorAll('.js-edit-user').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+        var id = btn.dataset.id;
+        document.getElementById('editUserForm').action = '/users/' + id + '/edit';
+        document.getElementById('editUserTitle').textContent = btn.dataset.username;
+        document.getElementById('editFullName').value = btn.dataset.fullname;
+        document.getElementById('editRole').value = btn.dataset.role;
+
+        // Reset all permission checkboxes
+        document.querySelectorAll('#editPermissions input[type=checkbox]').forEach(function (cb) {
+            cb.checked = false;
+        });
+
+        // Tick saved permissions
+        var perms = btn.dataset.permissions ? btn.dataset.permissions.split(',') : [];
+        perms.forEach(function (p) {
+            var cb = document.getElementById('edit_perm_' + p.trim());
+            if (cb) cb.checked = true;
+        });
+
+        togglePermissions('edit');
+        new bootstrap.Modal(document.getElementById('editUserModal')).show();
+    });
+});
+</script>
+{% endblock %}

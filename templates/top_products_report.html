@@ -1,0 +1,257 @@
+{% extends "base.html" %}
+{% block title %}أفضل المنتجات{% endblock %}
+{% block extra_css %}
+<style>
+.perf-card { border-radius: 8px; }
+.slow-badge { font-size: 0.75rem; }
+</style>
+{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4><i class="bi bi-trophy"></i> أداء المنتجات</h4>
+    <div class="d-flex gap-2">
+        <a href="{{ url_for('top_products_excel', **request.args) }}" class="btn btn-outline-success btn-sm">
+            <i class="bi bi-file-earmark-excel"></i> تصدير Excel
+        </a>
+        {% if can_ai %}
+        <button class="btn btn-outline-primary btn-sm" id="aiAnalyzeBtn">
+            <i class="bi bi-stars"></i> تحليل بالذكاء الاصطناعي
+        </button>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Filters -->
+<div class="card mb-3">
+    <div class="card-body py-2">
+        <form method="get" class="row g-2 align-items-end">
+            <div class="col-md-2">
+                <label class="form-label small mb-1">من تاريخ</label>
+                <input type="date" name="start" value="{{ start }}" class="form-control form-control-sm">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label small mb-1">إلى تاريخ</label>
+                <input type="date" name="end" value="{{ end }}" class="form-control form-control-sm">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label small mb-1">التجميع</label>
+                <select name="group" class="form-select form-select-sm">
+                    {% for key, label in groups.items() %}
+                    <option value="{{ key }}" {{ 'selected' if group==key }}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label small mb-1">الترتيب</label>
+                <select name="sort" class="form-select form-select-sm">
+                    {% for key, label in sorts.items() %}
+                    <option value="{{ key }}" {{ 'selected' if sort==key }}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label small mb-1">الاتجاه</label>
+                <select name="order" class="form-select form-select-sm">
+                    <option value="best" {{ 'selected' if order=='best' }}>الأفضل أولًا</option>
+                    <option value="least" {{ 'selected' if order=='least' }}>الأقل أولًا</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label small mb-1">عدد النتائج</label>
+                <select name="limit" class="form-select form-select-sm">
+                    {% for n in [10, 30, 50, 0] %}
+                    <option value="{{ n }}" {{ 'selected' if limit==n }}>{{ 'الكل' if n==0 else n }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-12 d-flex gap-2">
+                <button class="btn btn-sm btn-primary"><i class="bi bi-search"></i> تطبيق</button>
+                <a href="{{ url_for('top_products_report') }}" class="btn btn-sm btn-outline-secondary">إعادة ضبط</a>
+                <a href="{{ url_for('top_products_report', start=start, end=end, group=group, sort=sort, order=order, all=1) }}" class="btn btn-sm btn-outline-dark">عرض الكل</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Summary Cards -->
+<div class="row g-3 mb-3">
+    <div class="col-md-3">
+        <div class="card perf-card text-center py-2">
+            <div class="text-muted small">صافي القطع المباعة</div>
+            <div class="fs-4 fw-bold text-success">{{ totals.net_qty }}</div>
+            <div class="small text-muted">مرتجع: {{ totals.returned }}</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card perf-card text-center py-2">
+            <div class="text-muted small">صافي المبيعات</div>
+            <div class="fs-4 fw-bold">{{ "%.2f"|format(totals.revenue) }} {{ currency }}</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card perf-card text-center py-2">
+            <div class="text-muted small">الربح الإجمالي</div>
+            <div class="fs-4 fw-bold {{ 'text-success' if totals.profit > 0 else 'text-danger' }}">
+                {{ "%.2f"|format(totals.profit) }} {{ currency }}
+            </div>
+            <div class="small text-muted">هامش: {{ totals.margin if totals.margin is not none else '-' }}%</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card perf-card text-center py-2">
+            <div class="text-muted small">الفترة / الأصناف</div>
+            <div class="fs-4 fw-bold">{{ totals.days }} يوم</div>
+            <div class="small text-muted">{{ totals.groups_sold }} صنف بيع منه شيء</div>
+        </div>
+    </div>
+</div>
+
+<!-- AI Analysis result -->
+{% if can_ai %}
+<div id="aiResult" class="card mb-3 d-none">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <span><i class="bi bi-stars"></i> تحليل الذكاء الاصطناعي</span>
+        <button type="button" class="btn-close" onclick="document.getElementById('aiResult').classList.add('d-none')"></button>
+    </div>
+    <div class="card-body" id="aiResultBody" style="line-height:2;white-space:pre-wrap"></div>
+</div>
+{% endif %}
+
+<!-- Main Table -->
+<div class="card mb-4">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <span class="fw-bold">
+            {% if order=='best' %}الأفضل{% else %}الأقل{% endif %} حسب {{ sorts.get(sort, sort) }}
+            — {{ groups.get(group, group) }}
+        </span>
+        <span class="small text-muted">عرض {{ rows|length }} من {{ all_count }}</span>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover table-sm mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>#</th>
+                    <th>البند</th>
+                    {% if group == 'product' %}<th>الباركود</th>{% endif %}
+                    <th class="text-center">صافي الكمية</th>
+                    <th class="text-center">المرتجع</th>
+                    <th class="text-end">المبيعات</th>
+                    <th class="text-end">الربح</th>
+                    <th class="text-center">هامش%</th>
+                    <th class="text-center">حصة%</th>
+                    <th class="text-center">المخزون</th>
+                    <th class="text-center">يكفي (يوم)</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for r in rows %}
+                <tr>
+                    <td class="text-muted small">{{ loop.index }}</td>
+                    <td>
+                        {% if group == 'product' and r.product_id %}
+                        <a href="{{ url_for('product_details', pid=r.product_id) }}" class="text-decoration-none">{{ r.label }}</a>
+                        {% else %}
+                        {{ r.label }}
+                        {% endif %}
+                    </td>
+                    {% if group == 'product' %}
+                    <td><code class="small">{{ r.barcode or '-' }}</code></td>
+                    {% endif %}
+                    <td class="text-center fw-bold {{ 'text-success' if r.net_qty > 0 else 'text-danger' }}">{{ r.net_qty }}</td>
+                    <td class="text-center text-muted small">{{ r.returned or '-' }}</td>
+                    <td class="text-end">{{ "%.2f"|format(r.revenue) }}</td>
+                    <td class="text-end {{ 'text-success' if r.profit > 0 else 'text-danger' }}">{{ "%.2f"|format(r.profit) }}</td>
+                    <td class="text-center">
+                        {% if r.margin is not none %}
+                        <span class="badge {{ 'bg-success' if r.margin >= 20 else ('bg-warning text-dark' if r.margin >= 5 else 'bg-danger') }}">
+                            {{ r.margin }}%
+                        </span>
+                        {% else %}-{% endif %}
+                    </td>
+                    <td class="text-center small">{{ r.share }}%</td>
+                    <td class="text-center">
+                        <span class="badge {{ 'bg-danger' if r.stock == 0 else ('bg-warning text-dark' if r.stock < 5 else 'bg-light text-dark') }}">
+                            {{ r.stock }}
+                        </span>
+                    </td>
+                    <td class="text-center small text-muted">{{ r.cover_days if r.cover_days else '-' }}</td>
+                </tr>
+            {% else %}
+                <tr><td colspan="11" class="text-center text-muted py-3">لا توجد بيانات في هذه الفترة</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Slow Moving Products -->
+{% if slow %}
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <span class="fw-bold text-warning"><i class="bi bi-exclamation-triangle"></i> بضاعة راكدة (مخزون ولا مبيعات في الفترة)</span>
+        <span class="small text-muted">{{ slow_count }} صنف — قيمة: {{ "%.2f"|format(slow_value) }} {{ currency }}</span>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-sm table-hover mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>البند</th>
+                    {% if group == 'product' %}<th>الباركود</th>{% endif %}
+                    <th class="text-center">المخزون</th>
+                    <th class="text-end">قيمة المخزون (تكلفة)</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for r in slow %}
+                <tr>
+                    <td>
+                        {% if group == 'product' and r.product_id %}
+                        <a href="{{ url_for('product_details', pid=r.product_id) }}" class="text-decoration-none">{{ r.label }}</a>
+                        {% else %}{{ r.label }}{% endif %}
+                    </td>
+                    {% if group == 'product' %}<td><code class="small">{{ r.barcode or '-' }}</code></td>{% endif %}
+                    <td class="text-center">{{ r.stock }}</td>
+                    <td class="text-end text-danger">{{ "%.2f"|format(r.stock_value) }} {{ currency }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
+
+<div class="text-muted small mt-2 text-center">طُبع: {{ printed_at.strftime('%Y-%m-%d %H:%M') }}</div>
+{% endblock %}
+
+{% block extra_js %}
+{% if can_ai %}
+<script>
+document.getElementById('aiAnalyzeBtn').addEventListener('click', function () {
+    var btn = this;
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> جاري التحليل...';
+    var resultDiv = document.getElementById('aiResult');
+    var resultBody = document.getElementById('aiResultBody');
+    resultDiv.classList.remove('d-none');
+    resultBody.textContent = '...';
+
+    fetch('{{ url_for("top_products_analyze") }}', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ start: '{{ start }}', end: '{{ end }}', question: '' })
+    })
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+        resultBody.textContent = data.answer || data.error || 'لا يوجد رد';
+    })
+    .catch(function () {
+        resultBody.textContent = 'تعذر الاتصال بالخادم';
+    })
+    .finally(function () {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="bi bi-stars"></i> تحليل بالذكاء الاصطناعي';
+    });
+});
+</script>
+{% endif %}
+{% endblock %}

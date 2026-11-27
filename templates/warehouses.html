@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block title %}المخازن{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4><i class="bi bi-building"></i> المخازن</h4>
+    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addModal">
+        <i class="bi bi-plus-lg"></i> إضافة مخزن
+    </button>
+</div>
+<div class="card">
+    <table class="table table-hover mb-0">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>اسم المخزن</th>
+                <th>الموقع</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for w in warehouses %}
+            <tr>
+                <td>{{ w.id }}</td>
+                <td>
+                    <a href="{{ url_for('warehouse_detail', wid=w.id) }}" class="text-decoration-none fw-bold">
+                        {{ w.name }}
+                    </a>
+                </td>
+                <td>{{ w.location or '-' }}</td>
+                <td class="text-nowrap">
+                    <button class="btn btn-sm btn-outline-secondary js-edit"
+                        data-id="{{ w.id }}"
+                        data-name="{{ w.name }}"
+                        data-location="{{ w.location or '' }}">
+                        <i class="bi bi-pencil"></i>
+                    </button>
+                    <form method="POST" action="{{ url_for('delete_warehouse', wid=w.id) }}" class="d-inline"
+                          onsubmit="return confirm('حذف هذا المخزن؟')">
+                        <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                    </form>
+                </td>
+            </tr>
+        {% else %}
+            <tr><td colspan="4" class="text-center text-muted py-3">لا توجد مخازن</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- Add Modal -->
+<div class="modal fade" id="addModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form method="POST" action="{{ url_for('warehouses') }}">
+                <div class="modal-header">
+                    <h6 class="modal-title">إضافة مخزن جديد</h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">اسم المخزن <span class="text-danger">*</span></label>
+                        <input type="text" name="name" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">الموقع</label>
+                        <input type="text" name="location" class="form-control">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="submit" class="btn btn-primary">إضافة</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Modal -->
+<div class="modal fade" id="editModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form method="POST" id="editForm">
+                <div class="modal-header">
+                    <h6 class="modal-title">تعديل المخزن</h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">اسم المخزن <span class="text-danger">*</span></label>
+                        <input type="text" name="name" id="editName" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">الموقع</label>
+                        <input type="text" name="location" id="editLocation" class="form-control">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="submit" class="btn btn-primary">حفظ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+document.querySelectorAll('.js-edit').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+        document.getElementById('editForm').action = '/warehouses/edit/' + btn.dataset.id;
+        document.getElementById('editName').value = btn.dataset.name;
+        document.getElementById('editLocation').value = btn.dataset.location;
+        new bootstrap.Modal(document.getElementById('editModal')).show();
+    });
+});
+</script>
+{% endblock %}
