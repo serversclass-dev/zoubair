@@ -1,0 +1,1267 @@
+2026-11-27 18:02:45,801 [ERROR] خطأ غير متوقع في GET /shifts/open:
+Traceback (most recent call last):
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask_login\utils.py", line 290, in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\app.py", line 3827, in open_shift
+    return render_template("shift_open.html", cashboxes=Cashbox.query.filter_by(active=True).all())
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 150, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 1087, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 66, in get_source
+    return self._get_source_fast(environment, template)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 100, in _get_source_fast
+    raise TemplateNotFound(template)
+jinja2.exceptions.TemplateNotFound: shift_open.html
+
+2026-11-27 18:02:50,405 [ERROR] خطأ غير متوقع في GET /shifts:
+Traceback (most recent call last):
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask_login\utils.py", line 290, in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\app.py", line 3899, in shifts
+    return render_template("shifts.html", rows=rows, pager=pager, currency=app.config["CURRENCY"],
+                            start=request.args.get("start", ""), end=request.args.get("end", ""))
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 151, in render_template
+    return _render(app, template, context)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 132, in _render
+    rv = template.render(context)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\shifts.html", line 2, in top-level template code
+    {% from "_pagination.html" import render_pager %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 66, in get_source
+    return self._get_source_fast(environment, template)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 100, in _get_source_fast
+    raise TemplateNotFound(template)
+jinja2.exceptions.TemplateNotFound: _pagination.html
+
+2026-11-27 18:02:52,825 [ERROR] خطأ غير متوقع في GET /sales:
+Traceback (most recent call last):
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask_login\utils.py", line 290, in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\app.py", line 4272, in sales
+    return render_template("sales.html", invoices=invoices, customer_name=customer_name, returned_map=returned_map,
+                            invoice_number=invoice_number, pager=pager,
+                            match_total=round(match_total, 2), match_count=match_count,
+                            currency=app.config["CURRENCY"],
+                            start=request.args.get("start", ""), end=request.args.get("end", ""))
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 151, in render_template
+    return _render(app, template, context)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 132, in _render
+    rv = template.render(context)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\sales.html", line 2, in top-level template code
+    {% from "_pagination.html" import render_pager %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 66, in get_source
+    return self._get_source_fast(environment, template)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 100, in _get_source_fast
+    raise TemplateNotFound(template)
+jinja2.exceptions.TemplateNotFound: _pagination.html
+
+2026-11-27 18:03:16,001 [ERROR] خطأ غير متوقع في GET /warehouses:
+Traceback (most recent call last):
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask_login\utils.py", line 290, in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\app.py", line 178, in wrapper
+    return f(*args, **kwargs)
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\app.py", line 1206, in warehouses
+    return render_template("warehouses.html", warehouses=Warehouse.query.all())
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 150, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 1087, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 66, in get_source
+    return self._get_source_fast(environment, template)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 100, in _get_source_fast
+    raise TemplateNotFound(template)
+jinja2.exceptions.TemplateNotFound: warehouses.html
+
+2026-11-27 18:03:20,924 [ERROR] خطأ غير متوقع في GET /transfers:
+Traceback (most recent call last):
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask_login\utils.py", line 290, in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\app.py", line 178, in wrapper
+    return f(*args, **kwargs)
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\app.py", line 3702, in transfers
+    return render_template("transfers.html",
+                            transfers=StockTransfer.query.order_by(StockTransfer.date.desc()).all())
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 150, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 1087, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 66, in get_source
+    return self._get_source_fast(environment, template)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 100, in _get_source_fast
+    raise TemplateNotFound(template)
+jinja2.exceptions.TemplateNotFound: transfers.html
+
+2026-11-27 18:03:29,362 [ERROR] خطأ غير متوقع في GET /suppliers:
+Traceback (most recent call last):
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask_login\utils.py", line 290, in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\app.py", line 2697, in suppliers
+    return render_template("suppliers.html", suppliers=Supplier.query.all(),
+                            cashboxes=Cashbox.query.filter_by(active=True).all(),
+                            debts=debts_list, total_open=total_open, overdue_count=len(overdue),
+                            total_balance=_supplier_debt_text(),
+                            status_filter=status_filter, currency=app.config["CURRENCY"])
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 150, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 1087, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 66, in get_source
+    return self._get_source_fast(environment, template)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 100, in _get_source_fast
+    raise TemplateNotFound(template)
+jinja2.exceptions.TemplateNotFound: suppliers.html
+
+2026-11-27 18:03:42,261 [ERROR] خطأ غير متوقع في GET /accounts:
+Traceback (most recent call last):
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask_login\utils.py", line 290, in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\app.py", line 178, in wrapper
+    return f(*args, **kwargs)
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\app.py", line 4916, in accounts
+    return render_template("accounts.html", entries=entries, customers=Customer.query.order_by(Customer.name).all(),
+                            branch_summary=branch_summary, unassigned_count=unassigned_count,
+    ...<10 lines>...
+                            locked_ids=_locked_entry_ids(entries),
+                            start=request.args.get("start", ""), end=request.args.get("end", ""))
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 151, in render_template
+    return _render(app, template, context)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 132, in _render
+    rv = template.render(context)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\accounts.html", line 2, in top-level template code
+    {% from "_pagination.html" import render_pager %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 66, in get_source
+    return self._get_source_fast(environment, template)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 100, in _get_source_fast
+    raise TemplateNotFound(template)
+jinja2.exceptions.TemplateNotFound: _pagination.html
+
+2026-11-27 18:03:59,363 [ERROR] خطأ غير متوقع في GET /users:
+Traceback (most recent call last):
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask_login\utils.py", line 290, in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\app.py", line 137, in wrapper
+    return f(*args, **kwargs)
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\app.py", line 7224, in users
+    return render_template("users.html", users=User.query.all(), permissions=PERMISSIONS)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 150, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 1087, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 66, in get_source
+    return self._get_source_fast(environment, template)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 100, in _get_source_fast
+    raise TemplateNotFound(template)
+jinja2.exceptions.TemplateNotFound: users.html
+
+2026-11-27 18:10:01,987 [ERROR] خطأ غير متوقع في GET /users:
+Traceback (most recent call last):
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask_login\utils.py", line 290, in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\app.py", line 137, in wrapper
+    return f(*args, **kwargs)
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\app.py", line 7224, in users
+    return render_template("users.html", users=User.query.all(), permissions=PERMISSIONS)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 151, in render_template
+    return _render(app, template, context)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 132, in _render
+    rv = template.render(context)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\users.html", line 1, in top-level template code
+    {% extends "base.html" %}
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\base.html", line 135, in top-level template code
+    {% block content %}{% endblock %}
+    ^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\users.html", line 82, in block 'content'
+    <form method="POST" action="{{ url_for('add_user') }}">
+    ^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 1121, in url_for
+    return self.handle_url_build_error(error, endpoint, values)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 1110, in url_for
+    rv = url_adapter.build(  # type: ignore[union-attr]
+        endpoint,
+    ...<3 lines>...
+        force_external=_external,
+    )
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\werkzeug\routing\map.py", line 901, in build
+    raise BuildError(endpoint, values, method, self)
+werkzeug.routing.exceptions.BuildError: Could not build url for endpoint 'add_user'. Did you mean 'add_customer' instead?
+
+2026-11-27 18:26:18,078 [ERROR] خطأ غير متوقع في GET /users:
+Traceback (most recent call last):
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask_login\utils.py", line 290, in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\app.py", line 137, in wrapper
+    return f(*args, **kwargs)
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\app.py", line 7224, in users
+    return render_template("users.html", users=User.query.all(), permissions=PERMISSIONS)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 151, in render_template
+    return _render(app, template, context)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 132, in _render
+    rv = template.render(context)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\users.html", line 1, in top-level template code
+    {% extends "base.html" %}
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\base.html", line 135, in top-level template code
+    {% block content %}{% endblock %}
+    ^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\users.html", line 82, in block 'content'
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 1121, in url_for
+    return self.handle_url_build_error(error, endpoint, values)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 1110, in url_for
+    rv = url_adapter.build(  # type: ignore[union-attr]
+        endpoint,
+    ...<3 lines>...
+        force_external=_external,
+    )
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\werkzeug\routing\map.py", line 901, in build
+    raise BuildError(endpoint, values, method, self)
+werkzeug.routing.exceptions.BuildError: Could not build url for endpoint 'add_user'. Did you mean 'add_customer' instead?
+
+2026-11-27 18:26:20,086 [ERROR] خطأ غير متوقع في GET /users:
+Traceback (most recent call last):
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask_login\utils.py", line 290, in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\app.py", line 137, in wrapper
+    return f(*args, **kwargs)
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\app.py", line 7224, in users
+    return render_template("users.html", users=User.query.all(), permissions=PERMISSIONS)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 151, in render_template
+    return _render(app, template, context)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 132, in _render
+    rv = template.render(context)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\users.html", line 1, in top-level template code
+    {% extends "base.html" %}
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\base.html", line 135, in top-level template code
+    {% block content %}{% endblock %}
+    ^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\users.html", line 82, in block 'content'
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 1121, in url_for
+    return self.handle_url_build_error(error, endpoint, values)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 1110, in url_for
+    rv = url_adapter.build(  # type: ignore[union-attr]
+        endpoint,
+    ...<3 lines>...
+        force_external=_external,
+    )
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\werkzeug\routing\map.py", line 901, in build
+    raise BuildError(endpoint, values, method, self)
+werkzeug.routing.exceptions.BuildError: Could not build url for endpoint 'add_user'. Did you mean 'add_customer' instead?
+
+2026-11-27 18:26:25,838 [ERROR] خطأ غير متوقع في GET /users:
+Traceback (most recent call last):
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask_login\utils.py", line 290, in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\app.py", line 137, in wrapper
+    return f(*args, **kwargs)
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\app.py", line 7224, in users
+    return render_template("users.html", users=User.query.all(), permissions=PERMISSIONS)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 151, in render_template
+    return _render(app, template, context)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 132, in _render
+    rv = template.render(context)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\users.html", line 1, in top-level template code
+    {% extends "base.html" %}
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\base.html", line 135, in top-level template code
+    {% block content %}{% endblock %}
+    ^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\users.html", line 82, in block 'content'
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 1121, in url_for
+    return self.handle_url_build_error(error, endpoint, values)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 1110, in url_for
+    rv = url_adapter.build(  # type: ignore[union-attr]
+        endpoint,
+    ...<3 lines>...
+        force_external=_external,
+    )
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\werkzeug\routing\map.py", line 901, in build
+    raise BuildError(endpoint, values, method, self)
+werkzeug.routing.exceptions.BuildError: Could not build url for endpoint 'add_user'. Did you mean 'add_customer' instead?
+
+2026-11-27 18:26:26,003 [ERROR] خطأ غير متوقع في GET /users:
+Traceback (most recent call last):
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask_login\utils.py", line 290, in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\app.py", line 137, in wrapper
+    return f(*args, **kwargs)
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\app.py", line 7224, in users
+    return render_template("users.html", users=User.query.all(), permissions=PERMISSIONS)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 151, in render_template
+    return _render(app, template, context)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 132, in _render
+    rv = template.render(context)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\users.html", line 1, in top-level template code
+    {% extends "base.html" %}
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\base.html", line 135, in top-level template code
+    {% block content %}{% endblock %}
+    ^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\users.html", line 82, in block 'content'
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 1121, in url_for
+    return self.handle_url_build_error(error, endpoint, values)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 1110, in url_for
+    rv = url_adapter.build(  # type: ignore[union-attr]
+        endpoint,
+    ...<3 lines>...
+        force_external=_external,
+    )
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\werkzeug\routing\map.py", line 901, in build
+    raise BuildError(endpoint, values, method, self)
+werkzeug.routing.exceptions.BuildError: Could not build url for endpoint 'add_user'. Did you mean 'add_customer' instead?
+
+2026-11-27 18:26:26,123 [ERROR] خطأ غير متوقع في GET /users:
+Traceback (most recent call last):
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask_login\utils.py", line 290, in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\app.py", line 137, in wrapper
+    return f(*args, **kwargs)
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\app.py", line 7224, in users
+    return render_template("users.html", users=User.query.all(), permissions=PERMISSIONS)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 151, in render_template
+    return _render(app, template, context)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 132, in _render
+    rv = template.render(context)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\users.html", line 1, in top-level template code
+    {% extends "base.html" %}
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\base.html", line 135, in top-level template code
+    {% block content %}{% endblock %}
+    ^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\users.html", line 82, in block 'content'
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 1121, in url_for
+    return self.handle_url_build_error(error, endpoint, values)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 1110, in url_for
+    rv = url_adapter.build(  # type: ignore[union-attr]
+        endpoint,
+    ...<3 lines>...
+        force_external=_external,
+    )
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\werkzeug\routing\map.py", line 901, in build
+    raise BuildError(endpoint, values, method, self)
+werkzeug.routing.exceptions.BuildError: Could not build url for endpoint 'add_user'. Did you mean 'add_customer' instead?
+
+2026-11-27 18:26:35,324 [ERROR] خطأ غير متوقع في GET /users:
+Traceback (most recent call last):
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask_login\utils.py", line 290, in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\app.py", line 137, in wrapper
+    return f(*args, **kwargs)
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\app.py", line 7224, in users
+    return render_template("users.html", users=User.query.all(), permissions=PERMISSIONS)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 151, in render_template
+    return _render(app, template, context)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 132, in _render
+    rv = template.render(context)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\users.html", line 1, in top-level template code
+    {% extends "base.html" %}
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\base.html", line 135, in top-level template code
+    {% block content %}{% endblock %}
+    ^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\users.html", line 82, in block 'content'
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 1121, in url_for
+    return self.handle_url_build_error(error, endpoint, values)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 1110, in url_for
+    rv = url_adapter.build(  # type: ignore[union-attr]
+        endpoint,
+    ...<3 lines>...
+        force_external=_external,
+    )
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\werkzeug\routing\map.py", line 901, in build
+    raise BuildError(endpoint, values, method, self)
+werkzeug.routing.exceptions.BuildError: Could not build url for endpoint 'add_user'. Did you mean 'add_customer' instead?
+
+2026-11-27 18:26:37,181 [ERROR] خطأ غير متوقع في GET /users:
+Traceback (most recent call last):
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask_login\utils.py", line 290, in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\app.py", line 137, in wrapper
+    return f(*args, **kwargs)
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\app.py", line 7224, in users
+    return render_template("users.html", users=User.query.all(), permissions=PERMISSIONS)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 151, in render_template
+    return _render(app, template, context)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 132, in _render
+    rv = template.render(context)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\users.html", line 1, in top-level template code
+    {% extends "base.html" %}
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\base.html", line 135, in top-level template code
+    {% block content %}{% endblock %}
+    ^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\users.html", line 82, in block 'content'
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 1121, in url_for
+    return self.handle_url_build_error(error, endpoint, values)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 1110, in url_for
+    rv = url_adapter.build(  # type: ignore[union-attr]
+        endpoint,
+    ...<3 lines>...
+        force_external=_external,
+    )
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\werkzeug\routing\map.py", line 901, in build
+    raise BuildError(endpoint, values, method, self)
+werkzeug.routing.exceptions.BuildError: Could not build url for endpoint 'add_user'. Did you mean 'add_customer' instead?
+
+2026-11-27 18:28:42,973 [ERROR] خطأ غير متوقع في GET /users:
+Traceback (most recent call last):
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask_login\utils.py", line 290, in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\app.py", line 137, in wrapper
+    return f(*args, **kwargs)
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\app.py", line 7224, in users
+    return render_template("users.html", users=User.query.all(), permissions=PERMISSIONS)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 151, in render_template
+    return _render(app, template, context)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 132, in _render
+    rv = template.render(context)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\users.html", line 1, in top-level template code
+    {% extends "base.html" %}
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\base.html", line 135, in top-level template code
+    {% block content %}{% endblock %}
+    ^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\users.html", line 82, in block 'content'
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 1121, in url_for
+    return self.handle_url_build_error(error, endpoint, values)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 1110, in url_for
+    rv = url_adapter.build(  # type: ignore[union-attr]
+        endpoint,
+    ...<3 lines>...
+        force_external=_external,
+    )
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\werkzeug\routing\map.py", line 901, in build
+    raise BuildError(endpoint, values, method, self)
+werkzeug.routing.exceptions.BuildError: Could not build url for endpoint 'add_user'. Did you mean 'add_customer' instead?
+
+2026-11-27 19:01:12,972 [ERROR] خطأ غير متوقع في GET /reports/top-products:
+Traceback (most recent call last):
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask_login\utils.py", line 290, in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\app.py", line 178, in wrapper
+    return f(*args, **kwargs)
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\app.py", line 5773, in top_products_report
+    return render_template("top_products_report.html", rows=shown, all_count=len(rows), totals=totals,
+                           slow=slow[:30], slow_count=len(slow), slow_value=round(sum(r["stock_value"] for r in slow), 2),
+    ...<2 lines>...
+                           can_ai=current_user.has_permission("ai_assistant"),
+                           currency=app.config["CURRENCY"], printed_at=datetime.now())
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 150, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 1087, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 66, in get_source
+    return self._get_source_fast(environment, template)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 100, in _get_source_fast
+    raise TemplateNotFound(template)
+jinja2.exceptions.TemplateNotFound: top_products_report.html
+
+2026-11-27 19:01:12,999 [ERROR] خطأ غير متوقع في GET /reports/top-products:
+Traceback (most recent call last):
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask_login\utils.py", line 290, in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\app.py", line 178, in wrapper
+    return f(*args, **kwargs)
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\app.py", line 5773, in top_products_report
+    return render_template("top_products_report.html", rows=shown, all_count=len(rows), totals=totals,
+                           slow=slow[:30], slow_count=len(slow), slow_value=round(sum(r["stock_value"] for r in slow), 2),
+    ...<2 lines>...
+                           can_ai=current_user.has_permission("ai_assistant"),
+                           currency=app.config["CURRENCY"], printed_at=datetime.now())
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 150, in render_template
+    template = app.jinja_env.get_or_select_template(template_name_or_list)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 1087, in get_or_select_template
+    return self.get_template(template_name_or_list, parent, globals)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 1016, in get_template
+    return self._load_template(name, globals)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 975, in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\loaders.py", line 126, in load
+    source, filename, uptodate = self.get_source(environment, name)
+                                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 66, in get_source
+    return self._get_source_fast(environment, template)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 100, in _get_source_fast
+    raise TemplateNotFound(template)
+jinja2.exceptions.TemplateNotFound: top_products_report.html
+
+2026-11-27 19:47:36,841 [ERROR] خطأ غير متوقع في GET /sales:
+Traceback (most recent call last):
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask_login\utils.py", line 290, in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\app.py", line 4272, in sales
+    return render_template("sales.html", invoices=invoices, customer_name=customer_name, returned_map=returned_map,
+                            invoice_number=invoice_number, pager=pager,
+                            match_total=round(match_total, 2), match_count=match_count,
+                            currency=app.config["CURRENCY"],
+                            start=request.args.get("start", ""), end=request.args.get("end", ""))
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 151, in render_template
+    return _render(app, template, context)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 132, in _render
+    rv = template.render(context)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\sales.html", line 2, in top-level template code
+    {% from "_pagination.html" import render_pager %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\base.html", line 135, in top-level template code
+    {% block content %}{% endblock %}
+    ^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\sales.html", line 106, in block 'content'
+    {{ render_pager(pager, 'sales') }}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\runtime.py", line 784, in _invoke
+    rv = self._func(*arguments)
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\_pagination.html", line 8, in template
+    {% for p in pager.iter_pages(left_edge=1, left_current=2, right_current=2, right_edge=1) %}
+    ^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\utils.py", line 92, in from_obj
+    if hasattr(obj, "jinja_pass_arg"):
+       ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.UndefinedError: 'dict object' has no attribute 'iter_pages'
+
+2026-11-27 19:47:36,889 [ERROR] خطأ غير متوقع في GET /sales:
+Traceback (most recent call last):
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask_login\utils.py", line 290, in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\app.py", line 4272, in sales
+    return render_template("sales.html", invoices=invoices, customer_name=customer_name, returned_map=returned_map,
+                            invoice_number=invoice_number, pager=pager,
+                            match_total=round(match_total, 2), match_count=match_count,
+                            currency=app.config["CURRENCY"],
+                            start=request.args.get("start", ""), end=request.args.get("end", ""))
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 151, in render_template
+    return _render(app, template, context)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 132, in _render
+    rv = template.render(context)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\sales.html", line 2, in top-level template code
+    {% from "_pagination.html" import render_pager %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\base.html", line 135, in top-level template code
+    {% block content %}{% endblock %}
+    ^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\sales.html", line 106, in block 'content'
+    {{ render_pager(pager, 'sales') }}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\runtime.py", line 784, in _invoke
+    rv = self._func(*arguments)
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\_pagination.html", line 8, in template
+    {% for p in pager.iter_pages(left_edge=1, left_current=2, right_current=2, right_edge=1) %}
+    ^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\utils.py", line 92, in from_obj
+    if hasattr(obj, "jinja_pass_arg"):
+       ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.UndefinedError: 'dict object' has no attribute 'iter_pages'
+
+2026-11-27 19:47:41,891 [ERROR] خطأ غير متوقع في GET /sales:
+Traceback (most recent call last):
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask_login\utils.py", line 290, in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\app.py", line 4272, in sales
+    return render_template("sales.html", invoices=invoices, customer_name=customer_name, returned_map=returned_map,
+                            invoice_number=invoice_number, pager=pager,
+                            match_total=round(match_total, 2), match_count=match_count,
+                            currency=app.config["CURRENCY"],
+                            start=request.args.get("start", ""), end=request.args.get("end", ""))
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 151, in render_template
+    return _render(app, template, context)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 132, in _render
+    rv = template.render(context)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\sales.html", line 2, in top-level template code
+    {% from "_pagination.html" import render_pager %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\base.html", line 135, in top-level template code
+    {% block content %}{% endblock %}
+    ^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\sales.html", line 106, in block 'content'
+    {{ render_pager(pager, 'sales') }}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\runtime.py", line 784, in _invoke
+    rv = self._func(*arguments)
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\_pagination.html", line 8, in template
+    {% for p in pager.iter_pages(left_edge=1, left_current=2, right_current=2, right_edge=1) %}
+    ^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\utils.py", line 92, in from_obj
+    if hasattr(obj, "jinja_pass_arg"):
+       ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.UndefinedError: 'dict object' has no attribute 'iter_pages'
+
+2026-11-27 19:47:41,930 [ERROR] خطأ غير متوقع في GET /sales:
+Traceback (most recent call last):
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask_login\utils.py", line 290, in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\app.py", line 4272, in sales
+    return render_template("sales.html", invoices=invoices, customer_name=customer_name, returned_map=returned_map,
+                            invoice_number=invoice_number, pager=pager,
+                            match_total=round(match_total, 2), match_count=match_count,
+                            currency=app.config["CURRENCY"],
+                            start=request.args.get("start", ""), end=request.args.get("end", ""))
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 151, in render_template
+    return _render(app, template, context)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 132, in _render
+    rv = template.render(context)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\sales.html", line 2, in top-level template code
+    {% from "_pagination.html" import render_pager %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\base.html", line 135, in top-level template code
+    {% block content %}{% endblock %}
+    ^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\sales.html", line 106, in block 'content'
+    {{ render_pager(pager, 'sales') }}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\runtime.py", line 784, in _invoke
+    rv = self._func(*arguments)
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\_pagination.html", line 8, in template
+    {% for p in pager.iter_pages(left_edge=1, left_current=2, right_current=2, right_edge=1) %}
+    ^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\utils.py", line 92, in from_obj
+    if hasattr(obj, "jinja_pass_arg"):
+       ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.UndefinedError: 'dict object' has no attribute 'iter_pages'
+
+2026-11-27 19:48:12,067 [ERROR] خطأ غير متوقع في GET /sales:
+Traceback (most recent call last):
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask_login\utils.py", line 290, in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\app.py", line 4272, in sales
+    return render_template("sales.html", invoices=invoices, customer_name=customer_name, returned_map=returned_map,
+                            invoice_number=invoice_number, pager=pager,
+                            match_total=round(match_total, 2), match_count=match_count,
+                            currency=app.config["CURRENCY"],
+                            start=request.args.get("start", ""), end=request.args.get("end", ""))
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 151, in render_template
+    return _render(app, template, context)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 132, in _render
+    rv = template.render(context)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\sales.html", line 2, in top-level template code
+    {% from "_pagination.html" import render_pager %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\base.html", line 135, in top-level template code
+    {% block content %}{% endblock %}
+    ^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\sales.html", line 106, in block 'content'
+    {{ render_pager(pager, 'sales') }}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\runtime.py", line 784, in _invoke
+    rv = self._func(*arguments)
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\_pagination.html", line 8, in template
+    {% for p in pager.iter_pages(left_edge=1, left_current=2, right_current=2, right_edge=1) %}
+    ^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\utils.py", line 92, in from_obj
+    if hasattr(obj, "jinja_pass_arg"):
+       ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.UndefinedError: 'dict object' has no attribute 'iter_pages'
+
+2026-11-27 19:48:12,102 [ERROR] خطأ غير متوقع في GET /sales:
+Traceback (most recent call last):
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask_login\utils.py", line 290, in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\app.py", line 4272, in sales
+    return render_template("sales.html", invoices=invoices, customer_name=customer_name, returned_map=returned_map,
+                            invoice_number=invoice_number, pager=pager,
+                            match_total=round(match_total, 2), match_count=match_count,
+                            currency=app.config["CURRENCY"],
+                            start=request.args.get("start", ""), end=request.args.get("end", ""))
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 151, in render_template
+    return _render(app, template, context)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 132, in _render
+    rv = template.render(context)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\sales.html", line 2, in top-level template code
+    {% from "_pagination.html" import render_pager %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\base.html", line 135, in top-level template code
+    {% block content %}{% endblock %}
+    ^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\sales.html", line 106, in block 'content'
+    {{ render_pager(pager, 'sales') }}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\runtime.py", line 784, in _invoke
+    rv = self._func(*arguments)
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\_pagination.html", line 8, in template
+    {% for p in pager.iter_pages(left_edge=1, left_current=2, right_current=2, right_edge=1) %}
+    ^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\utils.py", line 92, in from_obj
+    if hasattr(obj, "jinja_pass_arg"):
+       ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.UndefinedError: 'dict object' has no attribute 'iter_pages'
+
+2026-11-27 19:48:28,954 [ERROR] خطأ غير متوقع في GET /accounts:
+Traceback (most recent call last):
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask_login\utils.py", line 290, in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\app.py", line 178, in wrapper
+    return f(*args, **kwargs)
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\app.py", line 4916, in accounts
+    return render_template("accounts.html", entries=entries, customers=Customer.query.order_by(Customer.name).all(),
+                            branch_summary=branch_summary, unassigned_count=unassigned_count,
+    ...<10 lines>...
+                            locked_ids=_locked_entry_ids(entries),
+                            start=request.args.get("start", ""), end=request.args.get("end", ""))
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 151, in render_template
+    return _render(app, template, context)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 132, in _render
+    rv = template.render(context)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\accounts.html", line 2, in top-level template code
+    {% from "_pagination.html" import render_pager %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\base.html", line 135, in top-level template code
+    {% block content %}{% endblock %}
+    ^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\accounts.html", line 247, in block 'content'
+    {{ render_pager(pager, 'accounts') }}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\runtime.py", line 784, in _invoke
+    rv = self._func(*arguments)
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\_pagination.html", line 8, in template
+    <li class="page-item {% if cur <= 1 %}disabled{% endif %}">
+    ^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\utils.py", line 92, in from_obj
+    if hasattr(obj, "jinja_pass_arg"):
+       ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.UndefinedError: 'dict object' has no attribute 'iter_pages'
+
+2026-11-27 19:48:29,005 [ERROR] خطأ غير متوقع في GET /accounts:
+Traceback (most recent call last):
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask_login\utils.py", line 290, in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\app.py", line 178, in wrapper
+    return f(*args, **kwargs)
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\app.py", line 4916, in accounts
+    return render_template("accounts.html", entries=entries, customers=Customer.query.order_by(Customer.name).all(),
+                            branch_summary=branch_summary, unassigned_count=unassigned_count,
+    ...<10 lines>...
+                            locked_ids=_locked_entry_ids(entries),
+                            start=request.args.get("start", ""), end=request.args.get("end", ""))
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 151, in render_template
+    return _render(app, template, context)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 132, in _render
+    rv = template.render(context)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\accounts.html", line 2, in top-level template code
+    {% from "_pagination.html" import render_pager %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\base.html", line 135, in top-level template code
+    {% block content %}{% endblock %}
+    ^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\accounts.html", line 247, in block 'content'
+    {{ render_pager(pager, 'accounts') }}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\runtime.py", line 784, in _invoke
+    rv = self._func(*arguments)
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\_pagination.html", line 8, in template
+    <li class="page-item {% if cur <= 1 %}disabled{% endif %}">
+    ^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\utils.py", line 92, in from_obj
+    if hasattr(obj, "jinja_pass_arg"):
+       ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.UndefinedError: 'dict object' has no attribute 'iter_pages'
+
+2026-11-27 19:48:54,676 [ERROR] خطأ غير متوقع في GET /accounts:
+Traceback (most recent call last):
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask_login\utils.py", line 290, in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\app.py", line 178, in wrapper
+    return f(*args, **kwargs)
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\app.py", line 4916, in accounts
+    return render_template("accounts.html", entries=entries, customers=Customer.query.order_by(Customer.name).all(),
+                            branch_summary=branch_summary, unassigned_count=unassigned_count,
+    ...<10 lines>...
+                            locked_ids=_locked_entry_ids(entries),
+                            start=request.args.get("start", ""), end=request.args.get("end", ""))
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 151, in render_template
+    return _render(app, template, context)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 132, in _render
+    rv = template.render(context)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\accounts.html", line 2, in top-level template code
+    {% from "_pagination.html" import render_pager %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\base.html", line 135, in top-level template code
+    {% block content %}{% endblock %}
+    ^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\accounts.html", line 247, in block 'content'
+    {{ render_pager(pager, 'accounts') }}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\runtime.py", line 784, in _invoke
+    rv = self._func(*arguments)
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\_pagination.html", line 8, in template
+    <li class="page-item {% if cur <= 1 %}disabled{% endif %}">
+    ^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\utils.py", line 92, in from_obj
+    if hasattr(obj, "jinja_pass_arg"):
+       ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.UndefinedError: 'dict object' has no attribute 'iter_pages'
+
+2026-11-27 19:48:54,725 [ERROR] خطأ غير متوقع في GET /accounts:
+Traceback (most recent call last):
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask_login\utils.py", line 290, in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\app.py", line 178, in wrapper
+    return f(*args, **kwargs)
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\app.py", line 4916, in accounts
+    return render_template("accounts.html", entries=entries, customers=Customer.query.order_by(Customer.name).all(),
+                            branch_summary=branch_summary, unassigned_count=unassigned_count,
+    ...<10 lines>...
+                            locked_ids=_locked_entry_ids(entries),
+                            start=request.args.get("start", ""), end=request.args.get("end", ""))
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 151, in render_template
+    return _render(app, template, context)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 132, in _render
+    rv = template.render(context)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\accounts.html", line 2, in top-level template code
+    {% from "_pagination.html" import render_pager %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\base.html", line 135, in top-level template code
+    {% block content %}{% endblock %}
+    ^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\accounts.html", line 247, in block 'content'
+    {{ render_pager(pager, 'accounts') }}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\runtime.py", line 784, in _invoke
+    rv = self._func(*arguments)
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\_pagination.html", line 8, in template
+    <li class="page-item {% if cur <= 1 %}disabled{% endif %}">
+    ^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\utils.py", line 92, in from_obj
+    if hasattr(obj, "jinja_pass_arg"):
+       ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.UndefinedError: 'dict object' has no attribute 'iter_pages'
+
+2026-11-27 19:49:11,441 [ERROR] خطأ غير متوقع في GET /sales:
+Traceback (most recent call last):
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask_login\utils.py", line 290, in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\app.py", line 4272, in sales
+    return render_template("sales.html", invoices=invoices, customer_name=customer_name, returned_map=returned_map,
+                            invoice_number=invoice_number, pager=pager,
+                            match_total=round(match_total, 2), match_count=match_count,
+                            currency=app.config["CURRENCY"],
+                            start=request.args.get("start", ""), end=request.args.get("end", ""))
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 151, in render_template
+    return _render(app, template, context)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 132, in _render
+    rv = template.render(context)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\sales.html", line 2, in top-level template code
+    {% from "_pagination.html" import render_pager %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\base.html", line 135, in top-level template code
+    {% block content %}{% endblock %}
+    ^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\sales.html", line 106, in block 'content'
+    {{ render_pager(pager, 'sales') }}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\runtime.py", line 784, in _invoke
+    rv = self._func(*arguments)
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\_pagination.html", line 8, in template
+    <li class="page-item {% if cur <= 1 %}disabled{% endif %}">
+    ^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\utils.py", line 92, in from_obj
+    if hasattr(obj, "jinja_pass_arg"):
+       ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.UndefinedError: 'dict object' has no attribute 'iter_pages'
+
+2026-11-27 19:49:11,476 [ERROR] خطأ غير متوقع في GET /sales:
+Traceback (most recent call last):
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask_login\utils.py", line 290, in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\app.py", line 4272, in sales
+    return render_template("sales.html", invoices=invoices, customer_name=customer_name, returned_map=returned_map,
+                            invoice_number=invoice_number, pager=pager,
+                            match_total=round(match_total, 2), match_count=match_count,
+                            currency=app.config["CURRENCY"],
+                            start=request.args.get("start", ""), end=request.args.get("end", ""))
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 151, in render_template
+    return _render(app, template, context)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\flask\templating.py", line 132, in _render
+    rv = template.render(context)
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\sales.html", line 2, in top-level template code
+    {% from "_pagination.html" import render_pager %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\base.html", line 135, in top-level template code
+    {% block content %}{% endblock %}
+    ^^^^^^^^^^^^^
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\sales.html", line 106, in block 'content'
+    {{ render_pager(pager, 'sales') }}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\runtime.py", line 784, in _invoke
+    rv = self._func(*arguments)
+  File "K:\runx-agent\workspace\code ai\workspace\code ai\workspace\zksystem1-\templates\_pagination.html", line 8, in template
+    <li class="page-item {% if cur <= 1 %}disabled{% endif %}">
+    ^^^^^^^^^^^^^^^^^
+  File "C:\Users\dell\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\jinja2\utils.py", line 92, in from_obj
+    if hasattr(obj, "jinja_pass_arg"):
+       ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.UndefinedError: 'dict object' has no attribute 'iter_pages'
+
